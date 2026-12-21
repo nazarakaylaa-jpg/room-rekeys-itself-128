@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE ROOM RE-KEYS ITSELF — 128 seeded lock-chains</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div>
+    <h1>THE ROOM RE-KEYS ITSELF</h1>
+    <p id="tagline">128 seeded lock-chains — the same room re-keys its whole lock-and-clue chain from a seed every run, so no walkthrough survives twice.</p>
+  </div>
+  <div id="hud">
+    <div class="hud-box"><span id="hud-seed">SEED 3</span><small id="hud-chain">chain 4 / 128</small></div>
+    <div class="hud-box"><span id="hud-time">0:00</span><small>time (+30s per hint)</small></div>
+    <div class="hud-box"><span id="hud-escapes">0 escapes</span><small id="hud-attempts">0 failed tries</small></div>
+  </div>
+</header>
+
+<main id="layout">
+  <aside id="seed-wall-panel">
+    <h2>SEED WALL</h2>
+    <p class="panel-sub"><strong>16 rooms × 8 chains = 128</strong> lock-chains. Click a cell to re-key the room to it. Columns are the 8 chain shapes, rows the 16 rooms.</p>
+    <div id="seed-wall" role="grid" aria-label="128 seeded lock-chains"></div>
+    <ul id="scale-list">
+      <li><strong>128</strong> seeded lock-chains</li>
+      <li><strong>24</strong> clue types, hidden in plain sight</li>
+      <li><strong>12</strong> lock types, 3 chained per run</li>
+      <li><strong>16</strong> rooms, <strong>8</strong> chain shapes</li>
+    </ul>
+    <div id="seed-controls">
+      <label for="seed-input">Seed</label>
+      <input id="seed-input" type="number" min="0" step="1">
+      <button id="seed-go">Re-key</button>
+      <button id="seed-random">Random re-key</button>
+      <button id="hum-toggle">Room hum: off</button>
+    </div>
+    <p class="panel-sub" id="mood-line"></p>
+  </aside>
+
+  <section id="stage">
+    <canvas id="room" width="760" height="560" aria-label="The escape room"></canvas>
+    <div id="objective-bar">
+      <span id="objective">Find what answers Lock 1.</span>
+      <button id="hint-btn" disabled>Hint (locked)</button>
+    </div>
+    <div id="message" aria-live="polite"></div>
+    <div id="clue-viewer">
+      <div id="clue-viewer-head">NOTEBOOK — click a found clue to read it again</div>
+      <div id="clue-cards"></div>
+      <div id="clue-detail"></div>
+    </div>
+  </section>
+
+  <aside id="side-panel">
+    <h2>THE DOOR</h2>
+    <ol id="lock-progress"></ol>
+    <div id="plaque">
+      <div class="plaque-title">PLAQUE OVER THE DOOR — FINAL RULE</div>
+      <p id="plaque-text"></p>
+    </div>
+    <h2>INVENTORY</h2>
+    <div id="inventory"></div>
+    <h2>LOCK FACE</h2>
+    <div id="lock-panel"></div>
+  </aside>
+</main>
+
+<footer>
+  Click props to examine them — the glint is hidden in plain sight. Keyboard works on every lock face.
+  A hint unlocks only once the room has stalled (45s without progress, or 3 failed tries) and costs +30s.
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
